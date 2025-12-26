@@ -9,15 +9,16 @@
 import Cocoa
 
 class BingPictureManager {
-    let netRequest = NSMutableURLRequest()
     let fileManager = FileManager.default
+    let urlSession: URLSession
     
     var pastWallpapersRange = 15
     
     init() {
-        netRequest.cachePolicy = NSURLRequest.CachePolicy.useProtocolCachePolicy
-        netRequest.timeoutInterval = 15
-        netRequest.httpMethod = "GET"
+        let configuration = URLSessionConfiguration.default
+        configuration.requestCachePolicy = .useProtocolCachePolicy
+        configuration.timeoutIntervalForRequest = 15
+        self.urlSession = URLSession(configuration: configuration)
     }
     
     fileprivate func buildInfoPath(workDir: String, onDate: String, atRegion: String) -> String {
@@ -38,12 +39,19 @@ class BingPictureManager {
         try? fileManager.createDirectory(atPath: workDir, withIntermediateDirectories: true, attributes: nil)
     }
     
-    fileprivate func obtainWallpaper(workDir: String, atIndex: Int, atRegion: String) {
+    fileprivate func obtainWallpaper(workDir: String, atIndex: Int, atRegion: String, completion: @escaping () -> Void) {
         let baseURL = "http://www.bing.com/HpImageArchive.aspx"
-        netRequest.url = URL(string: "\(baseURL)?format=js&n=1&idx=\(atIndex)&cc=\(atRegion)")
-        let reponseData = try? NSURLConnection.sendSynchronousRequest(netRequest as URLRequest, returning: nil)
+        guard let url = URL(string: "\(baseURL)?format=js&n=1&idx=\(atIndex)&cc=\(atRegion)") else {
+            completion()
+            return
+        }
         
-        if let dataValue = reponseData {
+        let task = urlSession.dataTask(with: url) { [weak self] data, response, error in
+            guard let self = self, let dataValue = data, error == nil else {
+                completion()
+                return
+            }
+            
             let data = try? JSONSerialization.jsonObject(with: dataValue, options: []) as AnyObject
             
             if let objects = data?.value(forKey: "images") as? [NSObject] {
@@ -56,42 +64,76 @@ class BingPictureManager {
                         formatter.dateFormat = "yyyy-MM-dd"
                         let dateString = formatter.string(from: startDate)
                         
-                        let infoPath = buildInfoPath(workDir: workDir, onDate: dateString, atRegion: atRegion)
-                        let imagePath = buildImagePath(workDir: workDir, onDate: dateString, atRegion: atRegion)
+                        let infoPath = self.buildInfoPath(workDir: workDir, onDate: dateString, atRegion: atRegion)
+                        let imagePath = self.buildImagePath(workDir: workDir, onDate: dateString, atRegion: atRegion)
                         
-                        if !fileManager.fileExists(atPath: infoPath) {
-                            checkAndCreateWorkDirectory(workDir: workDir)
+                        if !self.fileManager.fileExists(atPath: infoPath) {
+                            self.checkAndCreateWorkDirectory(workDir: workDir)
                             
                             try? dataValue.write(to: URL(fileURLWithPath: infoPath), options: [.atomic])
                         }
                         
-                        if !fileManager.fileExists(atPath: imagePath) {
-                            checkAndCreateWorkDirectory(workDir: workDir)
+                        if !self.fileManager.fileExists(atPath: imagePath) {
+                            self.checkAndCreateWorkDirectory(workDir: workDir)
                             
+                            let imageURLString: String
                             if urlString.contains("http://") || urlString.contains("https://") {
-                                netRequest.url = URL.init(string: urlString)
+                                imageURLString = urlString
                             } else {
-                                netRequest.url = URL.init(string: "https://www.bing.com\(urlString)")
+                                imageURLString = "https://www.bing.com\(urlString)"
                             }
                             
-                            let imageResponData = try? NSURLConnection.sendSynchronousRequest(netRequest as URLRequest, returning: nil)
-                            try? imageResponData?.write(to: URL(fileURLWithPath: imagePath), options: [.atomic])
+                            guard let imageURL = URL(string: imageURLString) else {
+                                completion()
+                                return
+                            }
+                            
+                            let imageTask = self.urlSession.dataTask(with: imageURL) { imageData, imageResponse, imageError in
+                                if let imageData = imageData, imageError == nil {
+                                    try? imageData.write(to: URL(fileURLWithPath: imagePath), options: [.atomic])
+                                }
+                                completion()
+                            }
+                            imageTask.resume()
+                            return
                         }
                     }
                 }
             }
+            completion()
+        }
+        task.resume()
+    }
+    
+    func fetchWallpapers(workDir: String, atRegin: String, completion: (() -> Void)? = nil) {
+        let group = DispatchGroup()
+        let indices = Array(-1...pastWallpapersRange)
+        
+        for index in indices {
+            group.enter()
+            obtainWallpaper(workDir: workDir, atIndex: index, atRegion: atRegin) {
+                group.leave()
+            }
+        }
+        
+        group.notify(queue: .main) {
+            completion?()
         }
     }
     
-    func fetchWallpapers(workDir: String, atRegin: String) {
-        for index in -1...pastWallpapersRange {
-            obtainWallpaper(workDir: workDir, atIndex: index, atRegion: atRegin)
+    func fetchLastWallpaper(workDir: String, atRegin: String, completion: (() -> Void)? = nil) {
+        let group = DispatchGroup()
+        let indices = Array(-1...0)
+        
+        for index in indices {
+            group.enter()
+            obtainWallpaper(workDir: workDir, atIndex: index, atRegion: atRegin) {
+                group.leave()
+            }
         }
-    }
-    
-    func fetchLastWallpaper(workDir: String, atRegin: String) {
-        for index in -1...0 {
-            obtainWallpaper(workDir: workDir, atIndex: index, atRegion: atRegin)
+        
+        group.notify(queue: .main) {
+            completion?()
         }
     }
     

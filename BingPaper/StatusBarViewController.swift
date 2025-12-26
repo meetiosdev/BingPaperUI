@@ -58,17 +58,17 @@ class StatusBarViewController: NSViewController {
     }
     
     @objc func downloadWallpapers() {
-        DispatchQueue.main.async {
-            if SharedPreferences.bool(forKey: SharedPreferences.Key.WillAutoDownloadNewImages) {
-                if let workDir = SharedPreferences.string(forKey: SharedPreferences.Key.DownloadedImagesStoragePath),
-                    let region = SharedPreferences.string(forKey: SharedPreferences.Key.CurrentSelectedBingRegion) {
-                    self.bingPictureManager.fetchWallpapers(workDir: workDir, atRegin: region)
-                }
-
-                if SharedPreferences.bool(forKey: SharedPreferences.Key.WillAutoChangeWallpaper) {
-                    let formatter = DateFormatter()
-                    formatter.dateFormat = "yyyy-MM-dd"
-                    _ = self.jumpToDate(formatter.string(from: Date()))
+        if SharedPreferences.bool(forKey: SharedPreferences.Key.WillAutoDownloadNewImages) {
+            if let workDir = SharedPreferences.string(forKey: SharedPreferences.Key.DownloadedImagesStoragePath),
+                let region = SharedPreferences.string(forKey: SharedPreferences.Key.CurrentSelectedBingRegion) {
+                bingPictureManager.fetchWallpapers(workDir: workDir, atRegin: region) {
+                    DispatchQueue.main.async {
+                        if SharedPreferences.bool(forKey: SharedPreferences.Key.WillAutoChangeWallpaper) {
+                            let formatter = DateFormatter()
+                            formatter.dateFormat = "yyyy-MM-dd"
+                            _ = self.jumpToDate(formatter.string(from: Date()))
+                        }
+                    }
                 }
             }
         }
@@ -143,19 +143,24 @@ class StatusBarViewController: NSViewController {
             
             if let workDir = SharedPreferences.string(forKey: SharedPreferences.Key.DownloadedImagesStoragePath),
                 let currentRegion = SharedPreferences.string(forKey: SharedPreferences.Key.CurrentSelectedBingRegion) {
-                self.bingPictureManager.fetchLastWallpaper(workDir: workDir, atRegin: currentRegion)
+                self.bingPictureManager.fetchLastWallpaper(workDir: workDir, atRegin: currentRegion) {
+                    DispatchQueue.main.async {
+                        let formatter = DateFormatter()
+                        formatter.dateFormat = "yyyy-MM-dd"
+                        let ok = self.jumpToDate(formatter.string(from: Date()))
+                        if !ok {
+                            // Try to use last day's picture.
+                            _ = self.jumpToDate(formatter.string(from: Date().addingTimeInterval(-(3600 * 24))))
+                        }
+                        
+                        self.todayButton.isEnabled = true
+                        self.todayButton.title = NSLocalizedString("Today !", comment: "N/A")
+                    }
+                }
+            } else {
+                self.todayButton.isEnabled = true
+                self.todayButton.title = NSLocalizedString("Today !", comment: "N/A")
             }
-            
-            let formatter = DateFormatter()
-            formatter.dateFormat = "yyyy-MM-dd"
-            let ok = self.jumpToDate(formatter.string(from: Date()))
-            if !ok {
-                // Try to use last day's picture.
-                _ = self.jumpToDate(formatter.string(from: Date().addingTimeInterval(-(3600 * 24))))
-            }
-            
-            self.todayButton.isEnabled = true
-            self.todayButton.title = NSLocalizedString("Today !", comment: "N/A")
         }
     }
     

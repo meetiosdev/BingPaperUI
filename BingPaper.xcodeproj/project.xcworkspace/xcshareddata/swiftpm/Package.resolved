@@ -1,0 +1,15 @@
+{
+  "originHash" : "5da077626cbc8d50de3a380300a8d65b9932555e8ee0bf3e18f6cbf26c8d483b",
+  "pins" : [
+    {
+      "identity" : "maspreferences",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/shpakovski/MASPreferences.git",
+      "state" : {
+        "revision" : "56bafeeabffa78a18620f006f74efbbcde3c45e2",
+        "version" : "1.4.1"
+      }
+    }
+  ],
+  "version" : 3
+}

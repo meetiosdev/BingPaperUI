@@ -49,11 +49,7 @@ $ git clone git@github.com:pengsrc/BingPaper.git
 
 ___Install the Dependences___
 
-[CocoaPods](https://cocoapods.org) was used to manage the project dependences.
-
-``` bash
-$ pod install
-```
+[Swift Package Manager](https://swift.org/package-manager/) is used to manage the project dependencies. Dependencies will be automatically resolved when you open the project in Xcode.
 
 ___Build and Run___
 

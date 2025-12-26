@@ -3,11 +3,11 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 48;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		13F210EC88189653FA3C8CCB /* Pods_BingPaper.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 89CAAB9C49B322AE3723A34D /* Pods_BingPaper.framework */; };
+		0FCD00332EFEBEE4006CD58E /* MASPreferences in Frameworks */ = {isa = PBXBuildFile; productRef = 0FCD00322EFEBEE4006CD58E /* MASPreferences */; };
 		7602FDF91B522F7300E6EC7D /* StatusBarView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7602FDFB1B522F7300E6EC7D /* StatusBarView.xib */; };
 		7602FE031B526EC900E6EC7D /* BingPictureManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7602FE021B526EC900E6EC7D /* BingPictureManager.swift */; };
 		7602FE051B52BEF000E6EC7D /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 7602FE071B52BEF000E6EC7D /* Credits.rtf */; };
@@ -29,7 +29,6 @@
 		7695AB301D9AB388006CA215 /* AboutPreferencesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7695AB2E1D9AB388006CA215 /* AboutPreferencesViewController.swift */; };
 		769EC31C1D9BF7E7001F7CBC /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769EC31B1D9BF7E7001F7CBC /* Shared.swift */; };
 		76FB444D1AB2F82F0088432F /* StatusBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FB444C1AB2F82F0088432F /* StatusBarViewController.swift */; };
-		ED32B9DA9675D670B387772F /* Pods_BingPaperTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7082E9B74124607292FF75C4 /* Pods_BingPaperTests.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -63,7 +62,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		7082E9B74124607292FF75C4 /* Pods_BingPaperTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BingPaperTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		7602FDFC1B522F8000E6EC7D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/StatusBarView.xib; sourceTree = "<group>"; };
 		7602FE021B526EC900E6EC7D /* BingPictureManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BingPictureManager.swift; sourceTree = "<group>"; };
 		7602FE041B52961D00E6EC7D /* BingPaper.playground */ = {isa = PBXFileReference; lastKnownFileType = file.playground; path = BingPaper.playground; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
@@ -100,11 +98,6 @@
 		76D0BB5E1DA7955F006716F2 /* BingPaper.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = BingPaper.entitlements; sourceTree = "<group>"; };
 		76D0BB5F1DA7957C006716F2 /* BingPaperLoginItem.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; name = BingPaperLoginItem.entitlements; path = BingPaperLoginItemTests/BingPaperLoginItem.entitlements; sourceTree = SOURCE_ROOT; };
 		76FB444C1AB2F82F0088432F /* StatusBarViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatusBarViewController.swift; sourceTree = "<group>"; };
-		89CAAB9C49B322AE3723A34D /* Pods_BingPaper.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BingPaper.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		948600370E83C7A1EA54FA4D /* Pods-BingPaperTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BingPaperTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-BingPaperTests/Pods-BingPaperTests.release.xcconfig"; sourceTree = "<group>"; };
-		AA072B2BC6186C48BEFCA9F7 /* Pods-BingPaper.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BingPaper.release.xcconfig"; path = "Pods/Target Support Files/Pods-BingPaper/Pods-BingPaper.release.xcconfig"; sourceTree = "<group>"; };
-		B3462F8D6EF74A5A88299BB9 /* Pods-BingPaper.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BingPaper.debug.xcconfig"; path = "Pods/Target Support Files/Pods-BingPaper/Pods-BingPaper.debug.xcconfig"; sourceTree = "<group>"; };
-		F28A1DC1EC2F3D8A4E2CD43D /* Pods-BingPaperTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BingPaperTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-BingPaperTests/Pods-BingPaperTests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -126,7 +119,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				13F210EC88189653FA3C8CCB /* Pods_BingPaper.framework in Frameworks */,
+				0FCD00332EFEBEE4006CD58E /* MASPreferences in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -134,24 +127,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				ED32B9DA9675D670B387772F /* Pods_BingPaperTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		2E03EE642DA655B323D59E13 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				B3462F8D6EF74A5A88299BB9 /* Pods-BingPaper.debug.xcconfig */,
-				AA072B2BC6186C48BEFCA9F7 /* Pods-BingPaper.release.xcconfig */,
-				F28A1DC1EC2F3D8A4E2CD43D /* Pods-BingPaperTests.debug.xcconfig */,
-				948600370E83C7A1EA54FA4D /* Pods-BingPaperTests.release.xcconfig */,
-			);
-			name = Pods;
-			sourceTree = "<group>";
-		};
 		761FBF5E1DA7824F00F4409E /* BingPaperLoginItem */ = {
 			isa = PBXGroup;
 			children = (
@@ -198,7 +179,6 @@
 				761FBF5E1DA7824F00F4409E /* BingPaperLoginItem */,
 				761FBF861DA78F1300F4409E /* BingPaperLoginItemTests */,
 				763C22A51AB2DCC000BACA07 /* Products */,
-				2E03EE642DA655B323D59E13 /* Pods */,
 				B677810806D566C866F5FE61 /* Frameworks */,
 			);
 			sourceTree = "<group>";
@@ -299,8 +279,6 @@
 		B677810806D566C866F5FE61 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				89CAAB9C49B322AE3723A34D /* Pods_BingPaper.framework */,
-				7082E9B74124607292FF75C4 /* Pods_BingPaperTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -347,12 +325,10 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 763C22C01AB2DCC000BACA07 /* Build configuration list for PBXNativeTarget "BingPaper" */;
 			buildPhases = (
-				605B15CE0A3F8E4E44964224 /* [CP] Check Pods Manifest.lock */,
 				763C22A01AB2DCC000BACA07 /* Sources */,
 				763C22A11AB2DCC000BACA07 /* Frameworks */,
 				763C22A21AB2DCC000BACA07 /* Resources */,
 				761FBF331DA780AB00F4409E /* CopyFiles */,
-				2748003AFB0F47C15CA172C2 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -367,7 +343,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 763C22C31AB2DCC000BACA07 /* Build configuration list for PBXNativeTarget "BingPaperTests" */;
 			buildPhases = (
-				889E05C623D0AA8A26C3554A /* [CP] Check Pods Manifest.lock */,
 				763C22B21AB2DCC000BACA07 /* Sources */,
 				763C22B31AB2DCC000BACA07 /* Frameworks */,
 				763C22B41AB2DCC000BACA07 /* Resources */,
@@ -437,6 +412,9 @@
 				"zh-Hans",
 			);
 			mainGroup = 763C229B1AB2DCC000BACA07;
+			packageReferences = (
+				0FCD00312EFEBEE4006CD58E /* XCRemoteSwiftPackageReference "MASPreferences" */,
+			);
 			productRefGroup = 763C22A51AB2DCC000BACA07 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -487,63 +465,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		2748003AFB0F47C15CA172C2 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-BingPaper/Pods-BingPaper-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/MASPreferences/MASPreferences.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MASPreferences.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BingPaper/Pods-BingPaper-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		605B15CE0A3F8E4E44964224 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-BingPaper-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		889E05C623D0AA8A26C3554A /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-BingPaperTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		761FBF591DA7824F00F4409E /* Sources */ = {
@@ -662,10 +583,13 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 45;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 9AXW95X4H5;
+				DEVELOPMENT_TEAM = X3YKR6M53J;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = BingPaperLoginItem/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.15;
 				MARKETING_VERSION = 0.10.1;
 				PRODUCT_BUNDLE_IDENTIFIER = io.pjw.mac.BingPaperLoginItem;
@@ -687,10 +611,13 @@
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 45;
-				DEVELOPMENT_TEAM = 9AXW95X4H5;
+				DEVELOPMENT_TEAM = X3YKR6M53J;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = BingPaperLoginItem/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.15;
 				MARKETING_VERSION = 0.10.1;
 				PRODUCT_BUNDLE_IDENTIFIER = io.pjw.mac.BingPaperLoginItem;
@@ -710,8 +637,13 @@
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = X3YKR6M53J;
 				INFOPLIST_FILE = BingPaperLoginItemTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
 				PRODUCT_BUNDLE_IDENTIFIER = io.pjw.mac.BingPaperLoginItemTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -730,8 +662,13 @@
 				CLANG_WARN_SUSPICIOUS_MOVES = YES;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = X3YKR6M53J;
 				INFOPLIST_FILE = BingPaperLoginItemTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
 				PRODUCT_BUNDLE_IDENTIFIER = io.pjw.mac.BingPaperLoginItemTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -839,23 +776,26 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = macosx;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 			};
 			name = Release;
 		};
 		763C22C11AB2DCC000BACA07 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B3462F8D6EF74A5A88299BB9 /* Pods-BingPaper.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon Bing";
 				CODE_SIGN_ENTITLEMENTS = BingPaper/BingPaper.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 46;
-				DEVELOPMENT_TEAM = 9AXW95X4H5;
+				DEVELOPMENT_TEAM = X3YKR6M53J;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = BingPaper/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.15;
 				MARKETING_VERSION = 0.11.1;
 				PRODUCT_BUNDLE_IDENTIFIER = io.pjw.mac.BingPaper;
@@ -866,17 +806,19 @@
 		};
 		763C22C21AB2DCC000BACA07 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = AA072B2BC6186C48BEFCA9F7 /* Pods-BingPaper.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon Bing";
 				CODE_SIGN_ENTITLEMENTS = BingPaper/BingPaper.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 46;
-				DEVELOPMENT_TEAM = 9AXW95X4H5;
+				DEVELOPMENT_TEAM = X3YKR6M53J;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = BingPaper/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.15;
 				MARKETING_VERSION = 0.11.1;
 				PRODUCT_BUNDLE_IDENTIFIER = io.pjw.mac.BingPaper;
@@ -887,11 +829,12 @@
 		};
 		763C22C41AB2DCC000BACA07 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = F28A1DC1EC2F3D8A4E2CD43D /* Pods-BingPaperTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = F862ARNU4F;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(DEVELOPER_FRAMEWORKS_DIR)",
 					"$(inherited)",
@@ -901,9 +844,14 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = BingPaperTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "io.pjw.mac.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BingPaper.app/Contents/MacOS/BingPaper";
 			};
@@ -911,19 +859,25 @@
 		};
 		763C22C51AB2DCC000BACA07 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 948600370E83C7A1EA54FA4D /* Pods-BingPaperTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = F862ARNU4F;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(DEVELOPER_FRAMEWORKS_DIR)",
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = BingPaperTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "io.pjw.mac.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BingPaper.app/Contents/MacOS/BingPaper";
 			};
@@ -978,6 +932,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0FCD00312EFEBEE4006CD58E /* XCRemoteSwiftPackageReference "MASPreferences" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/shpakovski/MASPreferences.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.4.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0FCD00322EFEBEE4006CD58E /* MASPreferences */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0FCD00312EFEBEE4006CD58E /* XCRemoteSwiftPackageReference "MASPreferences" */;
+			productName = MASPreferences;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 763C229C1AB2DCC000BACA07 /* Project object */;
 }
